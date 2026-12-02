@@ -1,0 +1,36 @@
+{
+  "name": "formlord",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Headless, schema-driven forms for Vue 3",
+  "license": "MIT",
+  "author": "Sergei Frolov <mayoujin@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mayoujin/formlord.git"
+  },
+  "homepage": "https://mayoujin.github.io/formlord/",
+  "bugs": "https://github.com/mayoujin/formlord/issues",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "lint": "biome check .",
+    "lint:fix": "biome check . --write",
+    "type-check": "bun run --cwd packages/schema-form type-check",
+    "test": "bun run --cwd packages/schema-form test",
+    "test:watch": "bun run --cwd packages/schema-form test:watch",
+    "test:schema-form": "bun run --cwd packages/schema-form test",
+    "build": "bun run --cwd packages/schema-form build",
+    "build:schema-form": "bun run --cwd packages/schema-form build",
+    "build:types": "bun run --cwd packages/schema-form build:types",
+    "docs:dev": "vitepress dev docs",
+    "docs:build": "vitepress build docs",
+    "docs:preview": "vitepress preview docs"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.7",
+    "vitepress": "^1.6.4"
+  }
+}

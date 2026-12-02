@@ -1,0 +1,26 @@
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Build artifacts
+*.tsbuildinfo
+coverage/
+
+# Editor directories and files
+.vscode/
+.idea/
+.zed/
+
+# VitePress
+docs/.vitepress/cache/
+docs/.vitepress/dist/
+
+# Environment
+.env
+.env.*
+!.env.example
+
+# OS files
+.DS_Store
+Thumbs.db

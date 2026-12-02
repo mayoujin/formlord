@@ -1,0 +1,72 @@
+{
+  "name": "@formlord/schema-form",
+  "version": "0.1.0",
+  "description": "Headless, schema-driven form core for Vue 3",
+  "license": "MIT",
+  "author": "Sergei Frolov <mayoujin@gmail.com>",
+  "type": "module",
+  "sideEffects": false,
+  "keywords": [
+    "vue",
+    "vue3",
+    "form",
+    "forms",
+    "schema",
+    "headless",
+    "schema-driven",
+    "typescript"
+  ],
+  "homepage": "https://mayoujin.github.io/formlord/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mayoujin/formlord.git",
+    "directory": "packages/schema-form"
+  },
+  "bugs": {
+    "url": "https://github.com/mayoujin/formlord/issues"
+  },
+  "files": [
+    "dist"
+  ],
+  "main": "./dist/schemaForm.cjs.js",
+  "module": "./dist/schemaForm.es.js",
+  "types": "./dist/schemaForm.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/schemaForm.d.ts",
+      "import": "./dist/schemaForm.es.js",
+      "require": "./dist/schemaForm.cjs.js"
+    }
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "scripts": {
+    "build": "vite build && if [ -f dist/index.d.ts ]; then mv dist/index.d.ts dist/schemaForm.d.ts; fi",
+    "build:types": "vite build && if [ -f dist/index.d.ts ]; then mv dist/index.d.ts dist/schemaForm.d.ts; fi",
+    "prepack": "bun run build",
+    "type-check": "vue-tsc -p tsconfig.json --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "lint": "biome check ."
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  },
+  "devDependencies": {
+    "@microsoft/api-extractor": "^7.60.1",
+    "@vitejs/plugin-vue": "^6.0.10",
+    "@vue/test-utils": "^2.5.1",
+    "happy-dom": "^21.0.4",
+    "typescript": "^6.0.3",
+    "vite": "^8.3.5",
+    "vite-plugin-dts": "^5.1.2",
+    "vitest": "^5.1.0",
+    "vue": "^3.5.44",
+    "vue-tsc": "^3.3.13"
+  }
+}
